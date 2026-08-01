@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Certificate of Completion</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .certificate-container {
+            border: 10px solid #1d3557;
+            padding: 50px;
+            background: #fff;
+            max-width: 800px;
+            margin: 50px auto;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="certificate-container">
+    <h1 class="text-uppercase tracking-wide" style="color: #1d3557;">Certificate of Completion</h1>
+    <p class="lead mt-4">This is proudly presented to</p>
+    
+    <!-- Updated to strictly display username -->
+    <h2 class="display-4 font-weight-bold text-primary">{{ certificate.student.username }}</h2>
+    
+    <p class="lead mt-3">for successfully completing the course</p>
+    <h3 class="font-italic mb-4" style="color: #457b9d;">{{ certificate.course.title }}</h3>
+    
+    <div class="row mt-5">
+        <div class="col-6 text-left">
+            <p class="mb-0"><strong>Issued On:</strong> {{ certificate.issued_at|date:"F j, Y" }}</p>
+            <p class="small text-muted">Certificate ID: {{ certificate.certificate_code }}</p>
+        </div>
+        <div class="col-6 text-right">
+            <!-- Updated instructor display to username -->
+            <p class="mb-0"><strong>Instructor:</strong> {{ certificate.course.instructor.username }}</p>
+        </div>
+    </div>
+
+    <button onclick="window.print()" class="btn btn-outline-primary mt-4 d-print-none">🖨️ Print / Download PDF</button>
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

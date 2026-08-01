@@ -1,0 +1,361 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.title }} Classroom{% endblock %}
+
+{% block content %}
+
+<!-- Certificate Banner (Shown when progress hits 100%) -->
+{% if progress == 100 %}
+    <div class="alert alert-success border-success shadow-sm d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="alert-heading mb-1">🎉 Congratulations!</h4>
+            <p class="mb-0">You have completed 100% of this course and earned your certificate!</p>
+        </div>
+        <a href="{% url 'course_certificate' course.slug %}" class="btn btn-success btn-lg" target="_blank">
+            🏆 View Certificate
+        </a>
+    </div>
+{% endif %}
+
+<div class="row">
+    <!-- Lesson Sidebar -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0 text-truncate">{{ course.title }}</h5>
+                <small>Progress: {{ progress }}%</small>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for lesson in course.lessons.all %}
+                    <a href="?lesson={{ lesson.id }}" 
+                       class="list-group-item list-group-item-action d-flex justify-content-between align-items-center {% if lesson.id == active_lesson.id %}active{% endif %}">
+                        <div>
+                            <span class="me-2">{{ lesson.order }}.</span> {{ lesson.title }}
+                        </div>
+                        {% if lesson in completed_lessons %}
+                            <span class="badge bg-success">✓ Done</span>
+                        {% endif %}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Lesson Viewer -->
+    <div class="col-md-8">
+        {% if active_lesson %}
+            <div class="card p-4 shadow-sm">
+                <h2>{{ active_lesson.title }}</h2>
+                <hr>
+                
+                <!-- Video Player Container with Referrer Policy for Error 153 -->
+                {% if active_lesson.video_url %}
+                    <div class="ratio ratio-16x9 mb-3">
+                        <iframe 
+                            src="{{ active_lesson.video_url }}" 
+                            title="{{ active_lesson.title }}" 
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                {% endif %}
+
+                <div class="lesson-body my-3">
+                    <p>{{ active_lesson.content|linebreaks }}</p>
+                    
+                    <!-- Assignment Section -->
+                    {% if active_lesson.assignment %}
+                        <div class="card mt-4 border-primary">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">📋 Assignment: {{ active_lesson.assignment.title }}</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Instructions:</strong></p>
+                                <p>{{ active_lesson.assignment.instructions|linebreaks }}</p>
+                                <p class="text-muted"><small>Due Date: {{ active_lesson.assignment.due_date|date:"F j, Y, g:i a" }}</small></p>
+
+                                <hr>
+
+                                <!-- Submission Status / Form -->
+                                {% if user_submission %}
+                                    <div class="alert alert-success">
+                                        ✓ <strong>Assignment Submitted!</strong><br>
+                                        Submitted on: {{ user_submission.submitted_at|date:"F j, Y, g:i a" }}<br>
+                                        {% if user_submission.grade %}
+                                            <strong>Grade:</strong> {{ user_submission.grade }} / 100
+                                        {% else %}
+                                            <em>Grade: Pending Review</em>
+                                        {% endif %}
+                                    </div>
+                                {% else %}
+                                    <form action="{% url 'submit_assignment' active_lesson.assignment.id %}" method="post" enctype="multipart/form-data">
+                                        {% csrf_token %}
+                                        <div class="mb-3">
+                                            <label for="file" class="form-label">Upload Your Submission:</label>
+                                            <input type="file" name="file" id="file" class="form-control" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">Submit Assignment</button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <hr>
+
+                <!-- Quiz or Complete Action -->
+                {% if active_lesson.quiz %}
+                    <div class="alert alert-warning d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1">Assessment Required</h5>
+                            <small>You must pass this quiz to complete the module.</small>
+                        </div>
+                        <a href="{% url 'take_quiz' active_lesson.quiz.id %}" class="btn btn-warning">Start Quiz</a>
+                    </div>
+                {% else %}
+                    {% if active_lesson not in completed_lessons %}
+                        <form action="{% url 'complete_lesson' active_lesson.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success">Mark Lesson Completed ✓</button>
+                        </form>
+                    {% else %}
+                        <div class="badge bg-success p-2">You completed this lesson</div>
+                    {% endif %}
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">Select a lesson from the left sidebar to begin.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends 'base.html' %}
+
+{% block title %}{{ course.title }} Classroom{% endblock %}
+
+{% block content %}
+
+<!-- Certificate Banner (Shown when progress hits 100%) -->
+{% if progress == 100 %}
+    <div class="alert alert-success border-success shadow-sm d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="alert-heading mb-1">🎉 Congratulations!</h4>
+            <p class="mb-0">You have completed 100% of this course and earned your certificate!</p>
+        </div>
+        <a href="{% url 'course_certificate' course.slug %}" class="btn btn-success btn-lg" target="_blank">
+            🏆 View Certificate
+        </a>
+    </div>
+{% endif %}
+
+<div class="row">
+    <!-- Lesson Sidebar -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0 text-truncate">{{ course.title }}</h5>
+                <small>Progress: {{ progress }}%</small>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for lesson in course.lessons.all %}
+                    <a href="?lesson={{ lesson.id }}" 
+                       class="list-group-item list-group-item-action d-flex justify-content-between align-items-center {% if lesson.id == active_lesson.id %}active{% endif %}">
+                        <div>
+                            <span class="me-2">{{ lesson.order }}.</span> {{ lesson.title }}
+                        </div>
+                        {% if lesson in completed_lessons %}
+                            <span class="badge bg-success">✓ Done</span>
+                        {% endif %}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Lesson Viewer -->
+    <div class="col-md-8">
+        {% if active_lesson %}
+            <div class="card p-4 shadow-sm">
+                <h2>{{ active_lesson.title }}</h2>
+                <hr>
+                
+                {% if active_lesson.video_url %}
+                    <div class="ratio ratio-16x9 mb-3">
+                        <video controls>
+                            <source src="{{ active_lesson.video_url }}" type="video/mp4">
+                            Your browser does not support HTML video playback.
+                        </video>
+                    </div>
+                {% endif %}
+                
+
+                <div class="lesson-body my-3">
+                    <p>{{ active_lesson.content|linebreaks }}</p>
+                    
+                    <!-- Assignment Section -->
+                    {% if active_lesson.assignment %}
+                        <div class="card mt-4 border-primary">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">📋 Assignment: {{ active_lesson.assignment.title }}</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Instructions:</strong></p>
+                                <p>{{ active_lesson.assignment.instructions|linebreaks }}</p>
+                                <p class="text-muted"><small>Due Date: {{ active_lesson.assignment.due_date|date:"F j, Y, g:i a" }}</small></p>
+
+                                <hr>
+
+                                <!-- Submission Status / Form -->
+                                {% if user_submission %}
+                                    <div class="alert alert-success">
+                                        ✓ <strong>Assignment Submitted!</strong><br>
+                                        Submitted on: {{ user_submission.submitted_at|date:"F j, Y, g:i a" }}<br>
+                                        {% if user_submission.grade %}
+                                            <strong>Grade:</strong> {{ user_submission.grade }} / 100
+                                        {% else %}
+                                            <em>Grade: Pending Review</em>
+                                        {% endif %}
+                                    </div>
+                                {% else %}
+                                    <form action="{% url 'submit_assignment' active_lesson.assignment.id %}" method="post" enctype="multipart/form-data">
+                                        {% csrf_token %}
+                                        <div class="mb-3">
+                                            <label for="file" class="form-label">Upload Your Submission:</label>
+                                            <input type="file" name="file" id="file" class="form-control" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">Submit Assignment</button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <hr>
+
+                <!-- Quiz or Complete Action -->
+                {% if active_lesson.quiz %}
+                    <div class="alert alert-warning d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1">Assessment Required</h5>
+                            <small>You must pass this quiz to complete the module.</small>
+                        </div>
+                        <a href="{% url 'take_quiz' active_lesson.quiz.id %}" class="btn btn-warning">Start Quiz</a>
+                    </div>
+                {% else %}
+                    {% if active_lesson not in completed_lessons %}
+                        <form action="{% url 'complete_lesson' active_lesson.id %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success">Mark Lesson Completed ✓</button>
+                        </form>
+                    {% else %}
+                        <div class="badge bg-success p-2">You completed this lesson</div>
+                    {% endif %}
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">Select a lesson from the left sidebar to begin.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %} {% endcomment %}
+
